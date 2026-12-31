@@ -1,0 +1,69 @@
+% The Whole Lovely Year -- a date-aligned wall planner, 50 x 34 in
+% Pick a colour: change the default below (meadow, ocean, sunset, berry, ink)
+% or run:  pdflatex "\def\theme{ocean}\input{planner.tex}"
+\documentclass{article}
+\usepackage[paperwidth=50in,paperheight=34in,margin=0in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{pgfcalendar}
+\usepackage{anyfontsize}
+\IfFileExists{tgadventor.sty}{\usepackage{tgadventor}}{\usepackage{avant}}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\providecommand{\theme}{meadow}
+\providecommand{\planyear}{2027} % change the year here
+% paper, ink, weekend, accent, pop
+\def\pal#1#2#3#4#5{\definecolor{paper}{HTML}{#1}\definecolor{ink}{HTML}{#2}%
+ \definecolor{wkend}{HTML}{#3}\definecolor{accent}{HTML}{#4}\definecolor{pop}{HTML}{#5}}
+\def\tmeadow{meadow}\def\tocean{ocean}\def\tsunset{sunset}\def\tberry{berry}\def\tink{ink}
+\ifx\theme\tocean \pal{F5F9FB}{123A55}{CFE6EF}{1F7A99}{F2A65A}
+\else\ifx\theme\tsunset \pal{FFF8F1}{5A2A1E}{FCDDC4}{D9622B}{E9A820}
+\else\ifx\theme\tberry \pal{FDF7F9}{4A1F3D}{F3D3E0}{A8336B}{6C8FD6}
+\else\ifx\theme\tink \pal{FFFFFF}{1C1C1C}{E6E6E6}{3A3A3A}{8A8A8A}
+\else \pal{FAF9F0}{23402F}{DCE8CC}{4E7D46}{E58A5C}
+\fi\fi\fi\fi
+
+\def\star#1#2{\fill[pop,shift={(#1)},scale=#2] (90:.4)--(126:.16)--(162:.4)--(198:.16)--(234:.4)--(270:.16)--(306:.4)--(342:.16)--(18:.4)--(54:.16)--cycle;}
+
+\newcount\jd \newcount\startcol \newcount\ndays \newcount\col
+\begin{document}
+\noindent\begin{tikzpicture}[x=1in,y=1in]
+\useasboundingbox (0,0) rectangle (50,34);
+\fill[paper] (0,0) rectangle (50,34);
+% compact header: title, stars, colour key, year on one line
+\node[anchor=base west,text=ink,inner sep=0] at (.6,31.4) {\fontsize{130}{130}\selectfont\bfseries The Whole Year at a Glance};
+\node[anchor=base east,text=accent,inner sep=0] at (49.4,31.4) {\fontsize{160}{160}\selectfont\bfseries\planyear};
+\draw[pop,line width=7pt,line cap=round] plot[domain=.6:24,samples=240] (\x,{30.65+0.12*sin(\x*200)});
+\star{29.4,32.6}{1.3}\star{30.4,31.7}{0.8}
+\foreach \k/\t in {0/work,1/play,2/travel,3/people}{
+  \draw[accent,line width=3pt] (31.8+\k*2.6,31.9) circle(.27);
+  \node[anchor=west,text=ink] at (32.15+\k*2.6,31.9) {\fontsize{30}{30}\selectfont\t};}
+
+% grid: 31 date columns, 12 month rows, edge to edge
+\def\L{3.4}\def\W{1.4839}\def\H{2.45}\def\G{29.9}
+\foreach \m [count=\i from 0] in {Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec}{
+  \pgfmathtruncatemacro{\mo}{\i+1}
+  \pgfmathsetmacro{\ytop}{\G-\i*\H}
+  \fill[accent,rounded corners=12pt] (.6,\ytop-\H+.06) rectangle (\L-.1,\ytop-.06);
+  \node[text=paper,inner sep=0] at ({(.6+\L-.1)/2},\ytop-.5*\H) {\fontsize{52}{52}\selectfont\bfseries\m};
+  \pgfcalendardatetojulian{\planyear-\mo-01}{\jd}
+  \pgfcalendarjuliantoweekday{\jd}{\startcol}
+  \pgfcalendardatetojulian{\planyear-\mo-last}{\ndays}
+  \advance\ndays by -\jd \advance\ndays by 1
+  \foreach \dd in {1,...,31}{
+    \pgfmathsetmacro{\x}{\L+(\dd-1)*\W}
+    \ifnum\dd>\the\ndays
+      \star{\x+.5*\W,\ytop-.5*\H}{0.5}
+    \else
+      \pgfmathtruncatemacro{\d}{mod(\startcol+\dd-1,7)}
+      \ifnum\d>4 \fill[wkend] (\x,\ytop-\H) rectangle (\x+\W,\ytop);\fi
+      \edef\name{\ifcase\d Mon\or Tue\or Wed\or Thu\or Fri\or Sat\or Sun\fi}
+      \node[anchor=base west,text=ink,inner sep=0] at (\x+.1,\ytop-.42) {\fontsize{27}{27}\selectfont\bfseries\dd};
+      \node[anchor=base east,text=ink!70,inner sep=0] at (\x+\W-.1,\ytop-.42) {\fontsize{19}{19}\selectfont\name};
+      \draw[ink!20,line width=1pt] (\x,\ytop-.56)--(\x+\W,\ytop-.56);
+    \fi
+    \draw[ink!35,line width=1.2pt] (\x,\ytop-\H) rectangle (\x+\W,\ytop);
+  }
+}
+\end{tikzpicture}
+\end{document}

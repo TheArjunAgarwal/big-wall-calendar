@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Whole Year at a Glance</title>
+<meta name="The Whole Year at a Glance" content="A free printable 2027 wall planner in five colours">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbf7;--fg:#1d2620;--a:#4E7D46;--w:#DCE8CC;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#161a17;--fg:#eef0ea;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#161a17;--fg:#eef0ea;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+code{overflow-wrap:anywhere}
+main{max-width:1000px;margin:auto;padding:32px 18px 60px}
+h1{font-size:clamp(2.4rem,8vw,5rem);line-height:.95;margin:0 0 12px;font-weight:800}
+h2{font-size:2rem;margin:48px 0 8px}
+img{display:block;width:100%;border:1px solid #8886;margin:18px 0}
+.r{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,a.d{font:inherit;cursor:pointer;border:2px solid var(--s,var(--a));background:none;color:var(--fg);border-radius:99px;padding:8px 18px}
+button[aria-pressed=true]{background:var(--s);color:#fff}
+a.d{display:inline-block;background:var(--a);border-color:var(--a);color:#fff;font-weight:800;text-decoration:none;margin-top:14px}
+details{border-bottom:2px solid var(--a);padding:14px 0;max-width:70ch}
+summary{cursor:pointer;font-weight:800;font-size:1.15rem}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+</style></head><body><main>
+<h1>The Whole Year at a Glance, 2027</h1>
+<p>A big wall calendar. Free. Pick a colour, download, print. That’s it!</p>
+<div class="r"><button data-k="meadow" style="--s:#4E7D46" aria-pressed="false">Meadow</button><button data-k="ocean" style="--s:#1F7A99" aria-pressed="false">Ocean</button><button data-k="sunset" style="--s:#B84D1F" aria-pressed="false">Sunset</button><button data-k="berry" style="--s:#A8336B" aria-pressed="false">Berry</button><button data-k="ink" style="--s:#3A3A3A" aria-pressed="false">Ink</button></div>
+<img id="p" alt="Preview of the 2027 calender">
+<a class="d" id="d" href="#">Download PDF</a> <span id="m" role="status"></span>
+<h2>Want to fiddle with it?</h2><p>Here is the the LaTeX source. Change the title, the colours or <code>\planyear</code>, then run <code>pdflatex planner.tex</code>. For another colour: <code>pdflatex "\def\theme{ocean}\input{planner.tex}"</code></p><a class="d" href="planner.tex" download>Download source (.tex)</a><h2>Questions, obviously</h2>
+<details><summary>What is this?</summary><p>A huge wall calendar. I saw some companies sell one for 2-3k a pop and I was rage baited.</p></details>
+<details><summary>₹2–3k for a calendar??</summary><p>Ya. For twelve rows and thirty-one columns. Like I am all for innovation and creator rights and ideation but this is like the most obvious thing. Like buddy, the dates are public information.</p></details><details><summary>But theirs is premium</summary><p>It’s just paper! January will start on a Friday, pakka promise.</p></details><details><summary>Where do I get it printed?</summary><p>Any large-format / plotter / flex shop. Carry the PDF and say: <b>“50 × 34 inch, matte paper, 100% scale, no cropping.”</b> Then ask the price before they hit print.</p></details><details><summary>How much will it cost?</summary><p>Roughly a few hundred rupees on paper. It’s about 11.8 sq ft, and listed rates swing a lot, so ask two shops. But it will be less than 2k</p></details><details><summary>Which paper?</summary><p>Matte, around 130–170 GSM. Thinner will curl and sulk. Thicker is nice if you can get it.</p></details><details><summary>Glossy or lamination?</summary><p>Glossy is a no, your pen will skate. Laminate only if you want to use whiteboard markers and wipe your plans away (relatable).</p></details><details><summary>Flex?</summary><p>Cheap and tough, but most pens smudge a bit on it. Fine with permanent markers if you chill like that.</p></details><details><summary>I don’t have that much wall space</summary><p>Print at 70% (35 × 23.8 in). A1 also works, but you’ll be squinting at the weekdays. For A0, pick “fit to page”, it lands around 93%.</p></details><details><summary>Which colour should I pick?</summary><p>Whichever you can stare at for 365 days. Ink is the cheapest if the shop charges extra for color (although that is usually not the case with large prints).</p></details><details><summary>How do I stick it up?</summary><p>Paper/Abro tape or those removable putty blobs. Everything else is between you and your institute/hotel/landlord.</p></details><details><summary>It’s already 31st December</summary><p>Then why are you still reading. Go.</p></details>
+<p>Made by <a href="https://thearjunagarwal.github.io/">Arjun Agarwal</a> with Claude, LaTeX and (out)rage.</p>
+</main><script>
+const D={"meadow": {"n": "Meadow", "a": "#4E7D46"}, "ocean": {"n": "Ocean", "a": "#1F7A99"}, "sunset": {"n": "Sunset", "a": "#B84D1F"}, "berry": {"n": "Berry", "a": "#A8336B"}, "ink": {"n": "Ink", "a": "#3A3A3A"}};
+const $=i=>document.getElementById(i),v=Date.now();
+function pick(n){const t=D[n];$('p').src='preview-'+n+'.jpg?v='+v;document.documentElement.style.setProperty('--a',t.a);
+document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===n));
+$('d').textContent='Download '+t.n+' PDF';$('d').href='planner-2027-'+n+'.pdf';$('d').download='planner-2027-'+n+'.pdf'}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.k));pick('meadow');
+</script></body></html>
